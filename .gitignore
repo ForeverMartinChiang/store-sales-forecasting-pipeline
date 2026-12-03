@@ -1,0 +1,14 @@
+# credentials
+.env
+.env.*
+!.env.example
+local_db.cnf
+# data and model artefacts (not redistributed)
+warehouse/data/
+deployment/data/
+deployment/models/
+# python
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
