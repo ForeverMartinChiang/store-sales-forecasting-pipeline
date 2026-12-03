@@ -1,0 +1,21 @@
+# Allow-list: everything is left out of the build context unless re-included here.
+*
+!requirements-serve.txt
+!src/
+!config/
+!data/folds.json
+!data/interim/modelling.parquet
+!models/xgb_20261016_214216/manifest.json
+!models/xgb_20261016_214216/fold_4/
+!models/seasonal_naive_20261016_214156/manifest.json
+!models/seasonal_naive_20261016_214156/fold_4/
+
+# Never in the image, even if a rule above would match them.
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+data/preds
+reports
