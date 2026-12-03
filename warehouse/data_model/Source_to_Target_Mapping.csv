@@ -1,0 +1,33 @@
+﻿source_file,source_column,target,treatment,rule
+train.csv,id,fact_sales.src_id,kept,is_test=0
+train.csv,date,dim_date.date_key / fact_sales.date_key,derived,YYYYMMDD
+train.csv,store_nbr,dim_store.store_nbr / fact_sales.store_key,derived,natural key lookup
+train.csv,family,dim_family.family / fact_sales.family_key,derived,natural key lookup
+train.csv,sales,fact_sales.sales,kept,"DECIMAL(19,7)"
+train.csv,onpromotion,fact_sales.onpromotion,kept,promoted-item count
+test.csv,id,fact_sales.src_id,kept,is_test=1; source IDs remain unique
+test.csv,date,fact_sales.date_key,derived,date dimension lookup
+test.csv,store_nbr,fact_sales.store_key,derived,store dimension lookup
+test.csv,family,fact_sales.family_key,derived,family dimension lookup
+test.csv,onpromotion,fact_sales.onpromotion,kept,sales=NULL; forecast request
+stores.csv,store_nbr,dim_store.store_nbr,kept,surrogate store_key is stable across upserts
+stores.csv,city,dim_store.city,kept,Type-1 static snapshot
+stores.csv,state,dim_store.state,kept,Type-1 static snapshot
+stores.csv,type,dim_store.store_type,kept,A-E
+stores.csv,cluster,dim_store.cluster,kept,1-17
+oil.csv,date,fact_oil.date_key,derived,date dimension lookup
+oil.csv,dcoilwtico,fact_oil.dcoilwtico,kept,43 source NULLs preserved; no future interpolation in DW
+transactions.csv,date,fact_transactions.date_key,derived,date dimension lookup
+transactions.csv,store_nbr,fact_transactions.store_key,derived,store dimension lookup
+transactions.csv,transactions,fact_transactions.transactions,kept,store-day grain
+holidays_events.csv,date,dim_holiday.date_key,derived,date dimension lookup
+holidays_events.csv,type,dim_holiday.holiday_type,kept,all original rows retained
+holidays_events.csv,locale,dim_locale.locale_level,kept,National/Regional/Local
+holidays_events.csv,locale_name,dim_locale.locale_name,kept,exact scope matching
+holidays_events.csv,description,dim_holiday.description,kept,retain source annotation
+holidays_events.csv,transferred,dim_holiday.transferred,kept,retain flag; resolve day-off in extraction
+sample_submission.csv,id,submission_mapping.id,kept,format helper only; not a DW fact
+sample_submission.csv,sales,none,dropped,zero placeholders are not labels or model forecasts
+derived,scope membership,bridge_store_locale,derived,National all; Regional state; Local city
+derived,calendar,dim_date,derived,2012-01-01..2017-12-31
+model output,point/quantile/order,fact_forecast,derived,empty until real model output

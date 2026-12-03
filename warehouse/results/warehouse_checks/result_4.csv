@@ -1,0 +1,11 @@
+﻿table_name,source_file,date_from,date_to,rows_read,rows_loaded,status,note
+dim_date,,2012-01-01,2017-12-31,2192,2192,OK,
+dim_store,stores.csv,,,54,54,OK,
+dim_family,train+test,,,33,33,OK,
+dim_locale,holidays_events.csv,,,24,24,OK,
+dim_holiday,holidays_events.csv,,,350,350,OK,
+bridge_store_locale,derived,,,112,112,OK,
+fact_sales (train),train.csv,2017-08-01,,26730,26730,OK,
+fact_sales (test),test.csv,2017-08-01,,28512,28512,OK,
+fact_transactions,transactions.csv,2017-08-01,,810,810,OK,
+fact_oil,oil.csv,2017-08-01,,23,23,OK,

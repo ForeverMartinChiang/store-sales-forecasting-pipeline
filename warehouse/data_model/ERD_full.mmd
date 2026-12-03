@@ -1,0 +1,111 @@
+%% Target Starflake | generated from sql/01_ddl.sql
+erDiagram
+    dim_date {
+        INT date_key PK
+        DATE full_date 
+        SMALLINT year_num 
+        TINYINT quarter_num 
+        TINYINT month_num 
+        VARCHAR_9 month_name 
+        TINYINT day_of_month 
+        TINYINT day_of_week 
+        VARCHAR_9 day_name 
+        TINYINT week_of_year 
+        TINYINT_1 is_weekend 
+        TINYINT_1 is_payday 
+    }
+    dim_store {
+        SMALLINT store_key PK
+        SMALLINT store_nbr 
+        VARCHAR_40 city 
+        VARCHAR_40 state 
+        CHAR_1 store_type 
+        TINYINT cluster 
+    }
+    dim_family {
+        SMALLINT family_key PK
+        VARCHAR_40 family 
+        TINYINT_1 perishable_group 
+    }
+    dim_locale {
+        SMALLINT locale_key PK
+        VARCHAR_8 locale_level 
+        VARCHAR_40 locale_name 
+    }
+    dim_holiday {
+        SMALLINT holiday_key PK
+        SMALLINT src_row_no 
+        INT date_key FK
+        VARCHAR_10 holiday_type 
+        SMALLINT locale_key FK
+        VARCHAR_80 description 
+        TINYINT_1 transferred 
+    }
+    bridge_store_locale {
+        SMALLINT store_key PK,FK
+        SMALLINT locale_key PK,FK
+    }
+    fact_sales {
+        INT date_key PK,FK
+        SMALLINT store_key PK,FK
+        SMALLINT family_key PK,FK
+        DECIMAL_19_7 sales 
+        SMALLINT onpromotion 
+        TINYINT_1 is_test 
+        INT src_id 
+    }
+    fact_transactions {
+        INT date_key PK,FK
+        SMALLINT store_key PK,FK
+        INT transactions 
+    }
+    fact_oil {
+        INT date_key PK,FK
+        DECIMAL_8_2 dcoilwtico 
+    }
+    fact_forecast {
+        VARCHAR_64 run_id PK
+        VARCHAR_32 model_name 
+        SMALLINT fold PK
+        INT origin_date_key FK
+        INT target_date_key PK,FK
+        SMALLINT store_key PK,FK
+        SMALLINT family_key PK,FK
+        TINYINT h 
+        DECIMAL_18_6 y_pred 
+        DECIMAL_18_6 q10 
+        DECIMAL_18_6 q50 
+        DECIMAL_18_6 q90 
+        DECIMAL_18_6 y_true 
+        DECIMAL_18_6 order_qty 
+        VARCHAR_5 cost_ratio 
+        TIMESTAMP created_at 
+    }
+    etl_load_log {
+        INT log_id PK
+        VARCHAR_32 batch_id 
+        VARCHAR_12 load_mode 
+        VARCHAR_40 table_name 
+        VARCHAR_64 source_file 
+        DATE date_from 
+        DATE date_to 
+        INT rows_read 
+        INT rows_loaded 
+        VARCHAR_8 status 
+        VARCHAR_255 note 
+        TIMESTAMP logged_at 
+    }
+    dim_date ||--o{ dim_holiday : "date_key"
+    dim_locale ||--o{ dim_holiday : "locale_key"
+    dim_store ||--o{ bridge_store_locale : "store_key"
+    dim_locale ||--o{ bridge_store_locale : "locale_key"
+    dim_date ||--o{ fact_sales : "date_key"
+    dim_store ||--o{ fact_sales : "store_key"
+    dim_family ||--o{ fact_sales : "family_key"
+    dim_date ||--o{ fact_transactions : "date_key"
+    dim_store ||--o{ fact_transactions : "store_key"
+    dim_date ||--o| fact_oil : "date_key"
+    dim_date ||--o{ fact_forecast : "origin_date_key"
+    dim_date ||--o{ fact_forecast : "target_date_key"
+    dim_store ||--o{ fact_forecast : "store_key"
+    dim_family ||--o{ fact_forecast : "family_key"

@@ -1,0 +1,22 @@
+﻿check,expected,actual,result
+rows train (fact_sales is_test=0),3000888.00,3000888.00,PASS
+rows test (fact_sales is_test=1),28512.00,28512.00,PASS
+rows dim_store,54.00,54.00,PASS
+rows fact_oil,1218.00,1218.00,PASS
+rows dim_holiday,350.00,350.00,PASS
+rows fact_transactions,83488.00,83488.00,PASS
+rows dim_family,33.00,33.00,PASS
+rows dim_date (2012-01-01..2017-12-31),2192.00,2192.00,PASS
+oil null dcoilwtico,43.00,43.00,PASS
+"distinct series (store, family)",1782.00,1782.00,PASS
+distinct dates train >= 2015-06-01,805.00,805.00,PASS
+rows train >= 2015-06-01,1434510.00,1434510.00,PASS
+test rows = 1782 x 16,28512.00,28512.00,PASS
+orphans fact_sales -> dim_store,0.00,0.00,PASS
+orphans fact_sales -> dim_family,0.00,0.00,PASS
+orphans fact_sales -> dim_date,0.00,0.00,PASS
+orphans fact_transactions -> dim_store,0.00,0.00,PASS
+bridge National covers all stores,54.00,54.00,PASS
+locales with no store in bridge,0.00,0.00,PASS
+SUM(sales) all train,1073644952.20,1073644952.20,PASS
+SUM(sales) date >= 2015-06-01,646828330.14,646828330.14,PASS

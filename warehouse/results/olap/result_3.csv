@@ -1,0 +1,8 @@
+﻿data_window,day_type,store_days,avg_sales_per_store_day,index_vs_normal_weekday
+2015-06-01..2017-08-15 (open store-days),1 national holiday (day off),1853,18674.59,137.5
+2015-06-01..2017-08-15 (open store-days),2 regional/local holiday (day off),195,17283.78,127.3
+2015-06-01..2017-08-15 (open store-days),3 make-up work day,50,17908.93,131.9
+2015-06-01..2017-08-15 (open store-days),4 earthquake window (2016-04-16..05-16),1535,16277.82,119.9
+2015-06-01..2017-08-15 (open store-days),5 other event,264,14324.72,105.5
+2015-06-01..2017-08-15 (open store-days),6 normal weekend,11023,18898.51,139.2
+2015-06-01..2017-08-15 (open store-days),7 normal weekday,27312,13579.09,100.0

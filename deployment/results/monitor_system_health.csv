@@ -1,0 +1,16 @@
+log,where,status,source,target,dry_run,origin,rows_written,runtime_s,fallback,crossings
+batch_20261019_144447.log,local,ok,mysql,local,False,2017-08-16,28512,88.82,False,0.0
+batch_20261019_162058Z.log,local,ok,parquet,,True,2017-08-16,0,8.03,False,0.0
+batch_20261019_221614.log,local,ok,parquet,,True,2017-08-16,0,8.66,False,0.0
+batch_20261019_221639.log,local,ok,parquet,,True,2017-07-31,0,7.61,False,0.0
+batch_20261019_221856.log,local,ok,mysql,,True,2017-07-31,0,36.91,False,0.0
+batch_20261019_221936.log,local,ok,mysql,,True,2017-08-16,0,36.98,False,0.0
+batch_20261019_221950.log,local,ok,parquet,,True,2017-08-16,0,1.22,True,
+batch_20261019_222105.log,local,failed,mysql,local,False,2017-08-16,0,38.32,False,0.0
+batch_20261019_222204.log,local,failed,mysql,local,False,2017-08-16,0,47.21,False,0.0
+batch_20261019_222256.log,local,ok,mysql,local,False,2017-08-16,28512,38.99,False,0.0
+batch_20261019_222359.log,local,ok,mysql,local,False,2017-08-16,28512,40.6,False,0.0
+batch_20261019_223018.log,local,ok,parquet,,True,2017-08-16,0,9.47,False,0.0
+aws/batch_20261019_162925Z.log,aws,ok,mysql,rds,False,2017-08-16,28512,98.14,False,0.0
+aws/batch_20261020_015519Z.log,aws,ok,mysql,rds,False,2017-08-16,28512,138.01,False,0.0
+aws/batch_20261020_093051Z.log,aws,ok,mysql,rds,False,2017-08-16,28512,96.63,False,0.0

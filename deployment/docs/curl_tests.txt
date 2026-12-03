@@ -1,0 +1,44 @@
+Favorita what-if API - curl tests (format of the course file DSD 3D/Curl_Test_API_Student.txt)
+Example: store 44 PRODUCE, origin 2017-08-16 (same run_id as Slide 10: xgb_20261016_214216)
+
+Start the API
+=============
+Local (port 8000), from pal_code/:
+.venv/bin/uvicorn src.serve.api:app --host 127.0.0.1 --port 8000
+
+Docker (port 80):
+docker run -d --name t7-api --platform linux/arm64 -p 80:80 pal-t7-serve:local uvicorn src.serve.api:app --host 0.0.0.0 --port 80
+
+Health
+======
+curl http://127.0.0.1:8000/health
+curl http://127.0.0.1/health
+
+Test Local API (Port 8000)
+==========================
+
+Windows:
+curl -X POST -H "Content-Type: application/json" -d "{\"store_nbr\":44,\"family\":\"PRODUCE\",\"origin\":\"2017-08-16\"}" http://127.0.0.1:8000/api/v1/favorita/forecast
+
+Windows, promotion scenario (300 items on promotion every target day):
+curl -X POST -H "Content-Type: application/json" -d "{\"store_nbr\":44,\"family\":\"PRODUCE\",\"origin\":\"2017-08-16\",\"onpromotion\":300}" http://127.0.0.1:8000/api/v1/favorita/forecast
+
+macOS / iOS:
+curl -X POST -H 'Content-Type: application/json' -d '{"store_nbr":44,"family":"PRODUCE","origin":"2017-08-16"}' http://127.0.0.1:8000/api/v1/favorita/forecast
+
+macOS / iOS, promotion scenario:
+curl -X POST -H 'Content-Type: application/json' -d '{"store_nbr":44,"family":"PRODUCE","origin":"2017-08-16","onpromotion":300}' http://127.0.0.1:8000/api/v1/favorita/forecast
+
+Test Docker API (Port 80)
+=========================
+
+Windows:
+curl -X POST -H "Content-Type: application/json" -d "{\"store_nbr\":44,\"family\":\"PRODUCE\",\"origin\":\"2017-08-16\"}" http://127.0.0.1/api/v1/favorita/forecast
+
+macOS / iOS:
+curl -X POST -H 'Content-Type: application/json' -d '{"store_nbr":44,"family":"PRODUCE","origin":"2017-08-16"}' http://127.0.0.1/api/v1/favorita/forecast
+
+From a request file (format of test_json.txt):
+curl -X POST -H 'Content-Type: application/json' -d @reports/serve/api_example_request_44_PRODUCE_plan.json http://127.0.0.1/api/v1/favorita/forecast
+
+Swagger UI: http://127.0.0.1:8000/docs (local) or http://127.0.0.1/docs (Docker)
